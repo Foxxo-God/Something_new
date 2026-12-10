@@ -16,4 +16,4 @@ A small, dependency-free 2D survival RPG that runs in a modern browser. Open `in
 
 Explore the Deadwood, Hollow City, and Fort Iron; gather randomized supplies; fight hostile survivors and Hollows; craft medical supplies and gear; build and reinforce a shelter; improve skills as you level up; and decide how to deal with the Wardens and Ash Raiders. Fort Iron's commander is a boss encounter. Use berries and medical items from your inventory, and save with the button in the header.
 
-Use **MUSIC** in the header to choose audio files from your device and set playback to **Combat only**, **Always**, or **Off**. The selected files stay in your browser and are not uploaded.
+Use **MUSIC** in the header to choose audio files or MP4 videos from your device and set playback to **Combat only**, **Always**, or **Off**. MP4 video stays hidden while its audio plays. Selected files stay in your browser and are not uploaded.

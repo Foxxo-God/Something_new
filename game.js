@@ -4,7 +4,8 @@
   const canvas = document.querySelector("#world");
   const ctx = canvas.getContext("2d");
   const $ = (selector) => document.querySelector(selector);
-  const musicPlayer = $("#music-player");
+  const audioPlayer = $("#music-player");
+  const videoPlayer = $("#music-video");
   const regions = {
     deadwood: { name: "THE DEADWOOD", description: "A forest swallowed by ash and silence.", danger: 1, color: "#28352a", loot: ["wood", "fiber", "berries"], creatures: ["hollow", "wolf"] },
     city: { name: "HOLLOW CITY", description: "Concrete canyons. Every window is watching.", danger: 2, color: "#3a3b36", loot: ["scrap", "cloth", "medicine"], creatures: ["hollow", "raider"] },
@@ -28,7 +29,7 @@
   let state = loadState();
   let width = 900, height = 520, lastTime = 0, elapsed = 0, gameSeconds = 6 * 60 + 42;
   let entities = [], keys = new Set(), mouse = { x: 0, y: 0 }, audioContext = null, ambienceNodes = null, soundOn = false;
-  let musicMode = loadMusicMode(), musicTracks = [], musicTrackIndex = 0, musicError = "", musicPlayPending = false, musicActive = false, musicGeneration = 0, combatUntil = 0;
+  let musicMode = loadMusicMode(), musicTracks = [], musicTrackIndex = 0, musicPlayer = audioPlayer, musicError = "", musicPlayPending = false, musicActive = false, musicGeneration = 0, combatUntil = 0;
   let lastAttack = 0, lastHungerTick = 0, toastTimer = 0, logMessages = [];
   const player = { radius: 11, facing: 1, moving: false, invulnerable: 0 };
   const colors = { ground: "#303a2e", dark: "#1d251f", ash: "#697068", amber: "#c5a063", red: "#bd6858", pale: "#c3c0a9" };
@@ -311,6 +312,7 @@
   function startMusicTrack() {
     if (!musicTracks.length || musicError || musicPlayPending) return;
     const generation = musicGeneration;
+    musicPlayer = musicTracks[musicTrackIndex].player;
     musicPlayer.src = musicTracks[musicTrackIndex].url;
     musicPlayPending = true;
     musicPlayer.play().then(() => {
@@ -342,11 +344,18 @@
   }
   function loadMusicFiles(files) {
     musicGeneration++;
-    musicPlayer.pause();
-    musicPlayer.removeAttribute("src");
-    musicPlayer.load();
+    [audioPlayer, videoPlayer].forEach((player) => {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    });
     musicTracks.forEach((track) => URL.revokeObjectURL(track.url));
-    musicTracks = Array.from(files, (file) => ({ name: file.name, url: URL.createObjectURL(file) }));
+    musicTracks = Array.from(files, (file) => ({
+      name: file.name,
+      url: URL.createObjectURL(file),
+      player: file.type.startsWith("video/") || /\.mp4$/i.test(file.name) ? videoPlayer : audioPlayer
+    }));
+    musicPlayer = audioPlayer;
     musicTrackIndex = 0; musicError = ""; musicPlayPending = false; musicActive = false;
     if (!musicTracks.length) {
       musicPlayer.pause(); musicPlayer.removeAttribute("src"); musicActive = false;
@@ -356,11 +365,13 @@
     updateMusicPlayback();
     if (musicTracks.length) showToast(`${musicTracks.length} local track${musicTracks.length === 1 ? "" : "s"} ready.`);
   }
-  musicPlayer.addEventListener("ended", () => {
-    if (!musicTracks.length) return;
+  function advanceMusicTrack(event) {
+    if (event.currentTarget !== musicPlayer || !musicTracks.length) return;
     musicTrackIndex = (musicTrackIndex + 1) % musicTracks.length;
-    if (musicActive && musicTracks.length) startMusicTrack();
-  });
+    if (musicActive) startMusicTrack();
+  }
+  audioPlayer.addEventListener("ended", advanceMusicTrack);
+  videoPlayer.addEventListener("ended", advanceMusicTrack);
   function updateUI() {
     const region = regions[state.region];
     $("#health-value").textContent = `${Math.ceil(state.health)} / ${100 + state.skills.endurance * 10}`;
