@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <title>ASHFALL — Survival RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ashfall home"><span class="brand-mark">A</span><span>ASHFALL<small>THE QUIET AFTER</small></span></a>
+      <div class="top-meta"><span id="day-label">DAY 01</span><span class="separator">/</span><span id="weather-label">ASHEN SKIES</span></div>
+      <div class="top-actions">
+        <button id="music-button" class="icon-button" title="Choose local soundtrack and playback mode" aria-label="Configure soundtrack">♪ <span>MUSIC</span></button>
+        <button id="sound-button" class="icon-button" title="Toggle original ambient audio" aria-label="Toggle ambient audio">♫ <span>AMBIENCE</span></button>
+        <button id="save-button" class="icon-button" title="Save game">↧ <span>SAVE</span></button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="left-rail">
+        <div class="survivor-card">
+          <div class="eyebrow">SURVIVOR PROFILE</div>
+          <div class="portrait"><span>W</span><i class="portrait-status"></i></div>
+          <h1>WANDERER</h1>
+          <p id="level-label">LEVEL 1 · DRIFTER</p>
+          <div class="xp-track"><span id="xp-bar"></span></div>
+          <div class="xp-label"><span id="xp-text">0 / 100 XP</span><span id="skill-points">0 SP</span></div>
+        </div>
+        <div class="vitals">
+          <div class="eyebrow">CONDITION</div>
+          <div class="meter-row"><span class="meter-icon health-icon">✚</span><div class="meter-copy"><div><span>HEALTH</span><b id="health-value">100 / 100</b></div><div class="meter"><i id="health-bar" class="health-fill"></i></div></div></div>
+          <div class="meter-row"><span class="meter-icon stamina-icon">ϟ</span><div class="meter-copy"><div><span>STAMINA</span><b id="stamina-value">100 / 100</b></div><div class="meter"><i id="stamina-bar" class="stamina-fill"></i></div></div></div>
+          <div class="meter-row hunger-row"><span class="meter-icon hunger-icon">◒</span><div class="meter-copy"><div><span>HUNGER</span><b id="hunger-value">100%</b></div><div class="meter"><i id="hunger-bar" class="hunger-fill"></i></div></div></div>
+        </div>
+        <div class="quick-inventory">
+          <div class="eyebrow">FIELD KIT <span id="item-total">0 ITEMS</span></div>
+          <div id="resource-list" class="resource-list"></div>
+          <button class="text-button" data-open="inventory">OPEN INVENTORY <span>→</span></button>
+        </div>
+        <div class="location-card">
+          <div class="eyebrow">CURRENT SECTOR</div>
+          <div class="location-name" id="location-name">THE DEADWOOD</div>
+          <p id="location-desc">A forest swallowed by ash and silence.</p>
+          <div class="weather"><span class="weather-dot"></span><span id="time-label">06:42 · DAWN</span></div>
+        </div>
+      </aside>
+
+      <section class="world-column">
+        <div class="world-heading">
+          <div><div class="eyebrow">THE OUTLANDS · SECTOR 04</div><h2 id="region-title">THE DEADWOOD</h2></div>
+          <div class="world-controls"><span class="danger-tag"><i></i> THREAT: <b id="threat-label">LOW</b></span><button id="map-button" class="small-button">⊞ <span>SECTORS</span></button></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="world" aria-label="Game world"></canvas>
+          <div class="touch-controls" aria-label="Touch game controls">
+            <div class="touch-dpad">
+              <button data-touch="w" aria-label="Move up">▲</button>
+              <button data-touch="a" aria-label="Move left">◀</button>
+              <button data-touch="s" aria-label="Move down">▼</button>
+              <button data-touch="d" aria-label="Move right">▶</button>
+            </div>
+            <div class="touch-actions"><button data-touch-action="attack">STRIKE</button><button data-touch-action="interact">USE</button></div>
+          </div>
+          <div class="canvas-vignette"></div>
+          <div class="world-coords" id="coords">GRID 08 : 12</div>
+          <div class="interaction-hint" id="interaction-hint">WASD MOVE <span>·</span> CLICK / SPACE ATTACK <span>·</span> E INTERACT <span>·</span> SHIFT SPRINT</div>
+          <div class="toast" id="toast" role="status"></div>
+          <div class="combat-flash" id="combat-flash"></div>
+        </div>
+        <div class="world-footer">
+          <div class="objective"><span class="objective-icon">✦</span><div><div class="eyebrow">FIELD OBJECTIVE</div><b id="objective-text">Scavenge the Deadwood for supplies.</b></div></div>
+          <div class="world-actions"><button class="action-button" data-open="crafting"><span>⚒</span> CRAFT</button><button class="action-button" data-open="building"><span>⌂</span> SHELTER</button><button class="action-button" data-open="skills"><span>✧</span> SKILLS</button></div>
+        </div>
+        <div class="event-log" id="event-log"><span class="log-time">06:42</span><span>The wind carries the smell of wet ash.</span></div>
+      </section>
+
+      <aside class="right-rail">
+        <div class="panel-heading"><div><div class="eyebrow">SURVIVAL NETWORK</div><h3>FIELD INTEL</h3></div><span class="live-dot">LIVE</span></div>
+        <div class="intel-card">
+          <div class="intel-title"><span class="intel-symbol">⌖</span><div><b>NEARBY ACTIVITY</b><small id="activity-label">Something stirs beyond the trees.</small></div></div>
+          <div class="threat-meter"><i id="threat-bar"></i></div>
+        </div>
+        <div class="faction-section">
+          <div class="section-title">FACTIONS <span>REPUTATION</span></div>
+          <div class="faction" data-faction="wardens"><span class="faction-symbol">盾</span><div><b>THE WARDENS</b><small>Neutral · traders</small></div><span class="rep-value" id="rep-wardens">0</span></div>
+          <div class="faction" data-faction="raiders"><span class="faction-symbol raider">⚑</span><div><b>THE ASH RAIDERS</b><small>Hostile · scavengers</small></div><span class="rep-value negative" id="rep-raiders">-20</span></div>
+          <button class="text-button faction-button" id="faction-button">APPROACH SURVIVORS <span>→</span></button>
+        </div>
+        <div class="equipment-section">
+          <div class="section-title">EQUIPPED <span id="equipment-rating">RATING 01</span></div>
+          <div class="equipment-slot"><span class="slot-icon">⌑</span><div><b>WEAPON</b><small id="weapon-label">Rusty pipe</small></div><span class="slot-stat" id="weapon-stat">DMG 12</span></div>
+          <div class="equipment-slot"><span class="slot-icon">◈</span><div><b>ARMOR</b><small id="armor-label">Worn clothes</small></div><span class="slot-stat" id="armor-stat">DEF 0</span></div>
+          <div class="equipment-slot"><span class="slot-icon">▱</span><div><b>PACK</b><small id="pack-label">Canvas satchel</small></div><span class="slot-stat" id="pack-stat">CAP 12</span></div>
+          <button class="text-button" data-open="inventory">MANAGE EQUIPMENT <span>→</span></button>
+        </div>
+        <div class="radio-card"><div class="radio-icon">◉</div><div><b>EMERGENCY FREQUENCY</b><small id="radio-message">No signal. Keep moving.</small></div><span class="signal">▂▃▁</span></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow" id="modal-eyebrow">SURVIVOR'S JOURNAL</div><h2 id="modal-title">INVENTORY</h2>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <input id="music-files" type="file" accept="audio/*" multiple hidden>
+  <audio id="music-player" preload="none"></audio>
+  <script src="game.js"></script>
+</body>
+</html>
