@@ -1,4 +1,4 @@
-# Dead reckoning - Five Finger Death Punch
+# Dead reckoning
 
 A small, dependency-free 2D survival RPG that runs in a modern browser. Open `index.html` directly, or serve this folder with any static web server. Progress is stored in browser local storage.
 
